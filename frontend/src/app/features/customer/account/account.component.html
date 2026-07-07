@@ -1,0 +1,34 @@
+<div class="account-page">
+  <div class="card fade-in">
+    <h2>Account settings</h2>
+
+    <label class="field-label">Full name</label>
+    <input class="input" type="text" [(ngModel)]="profile.name" />
+
+    <label class="field-label">Email</label>
+    <input class="input" type="email" [(ngModel)]="profile.email" disabled />
+
+    <label class="field-label">Phone</label>
+    <input class="input" type="text" [(ngModel)]="profile.phone" placeholder="09XX XXX XXXX" />
+
+    <label class="field-label">Delivery address</label>
+    <input class="input" type="text" [(ngModel)]="profile.address" placeholder="Street, Barangay, Municipality" />
+
+    <p class="save-confirmation" *ngIf="saved">Changes saved.</p>
+
+    <button class="btn btn-primary" (click)="save()" [disabled]="saving">
+      {{ saving ? 'Saving...' : 'Save changes' }}
+    </button>
+  </div>
+
+  <div class="card danger-zone">
+    <h3>Danger zone</h3>
+    <p>Deleting your account is permanent and removes your order history.</p>
+    <button class="btn btn-secondary danger-btn" *ngIf="!confirmingDelete" (click)="confirmingDelete = true">Delete account</button>
+    <div class="confirm-row" *ngIf="confirmingDelete">
+      <span>Are you sure?</span>
+      <button class="btn btn-primary danger-btn" (click)="deleteAccount()">Yes, delete</button>
+      <button class="btn btn-ghost" (click)="confirmingDelete = false">Cancel</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="messages-page">
+  <aside class="conversation-list card">
+    <h3>Customer messages</h3>
+    <div class="skeleton" style="height: 60px;" *ngIf="loading"></div>
+    <button
+      class="conversation-item"
+      *ngFor="let c of conversations"
+      [class.active]="activeCustomerEmail === c.customerEmail"
+      (click)="openConversation(c.customerEmail)">
+      <strong>{{ c.customerEmail }}</strong>
+      <span class="last-message">{{ c.lastMessage }}</span>
+    </button>
+    <p class="empty-state" *ngIf="!loading && conversations.length === 0">No messages yet.</p>
+  </aside>
+
+  <section class="thread-panel card" *ngIf="activeCustomerEmail">
+    <h3>{{ activeCustomerEmail }}</h3>
+    <div class="thread">
+      <div class="bubble" *ngFor="let m of thread" [class.mine]="m.sender === 'store-owner'">
+        {{ m.text }}
+      </div>
+    </div>
+    <div class="composer">
+      <input class="input" type="text" [(ngModel)]="newMessage" placeholder="Type a reply..." (keyup.enter)="send()" />
+      <button class="btn btn-primary" (click)="send()">Send</button>
+    </div>
+  </section>
+</div>

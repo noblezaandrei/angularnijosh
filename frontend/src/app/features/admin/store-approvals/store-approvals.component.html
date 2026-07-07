@@ -1,0 +1,38 @@
+<section class="store-approvals card fade-in">
+  <div class="header-row">
+    <div>
+      <h2>Store approvals</h2>
+      <p>Review new stores before they go live, or deactivate existing ones.</p>
+    </div>
+    <div class="filter-tabs">
+      <button [class.active]="filter === 'pending'" (click)="setFilter('pending')">Pending</button>
+      <button [class.active]="filter === 'all'" (click)="setFilter('all')">All stores</button>
+    </div>
+  </div>
+
+  <div class="skeleton" style="height: 200px;" *ngIf="loading"></div>
+
+  <div class="store-list" *ngIf="!loading">
+    <div class="store-row" *ngFor="let s of visibleStores">
+      <div class="store-info">
+        <strong>{{ s.name }}</strong>
+        <span class="store-owner-email">{{ s.ownerEmail }}</span>
+        <span class="store-address" *ngIf="s.address">{{ s.address }}</span>
+      </div>
+      <span class="badge"
+        [class.badge-warning]="s.status === 'pending'"
+        [class.badge-success]="s.status === 'approved'"
+        [class.badge-danger]="s.status === 'rejected' || s.status === 'deactivated'">
+        {{ s.status }}
+      </span>
+      <div class="row-actions">
+        <ng-container *ngIf="s.status === 'pending'">
+          <button class="btn btn-primary" (click)="approve(s)">Approve</button>
+          <button class="btn btn-ghost" (click)="reject(s)">Reject</button>
+        </ng-container>
+        <button class="btn btn-ghost" *ngIf="s.status === 'approved'" (click)="deactivate(s)">Deactivate</button>
+      </div>
+    </div>
+    <p class="empty-state" *ngIf="visibleStores.length === 0">No stores to show here.</p>
+  </div>
+</section>

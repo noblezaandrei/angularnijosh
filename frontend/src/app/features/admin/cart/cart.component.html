@@ -1,0 +1,28 @@
+<div class="cart-page">
+<div class="receipt">
+  <h2 class="display">Your order</h2>
+
+  <p class="empty" *ngIf="cartItems.length === 0">Your cart is empty. Head to the menu to add something good.</p>
+
+  <div class="line-item" *ngFor="let item of cartItems">
+    <span>{{ item.name }} × {{ item.qty }}</span>
+    <span class="price mono">₱{{ item.price * item.qty }}</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="line-item total">
+    <span>Total</span>
+    <span class="price mono">₱{{ total }}</span>
+  </div>
+
+  <p class="checkout-error" *ngIf="checkoutError">{{ checkoutError }}</p>
+
+  <div class="cart-actions">
+    <button class="clear" (click)="clearCart()" [disabled]="cartItems.length === 0 || checkingOut">Clear</button>
+    <button class="checkout" (click)="checkout()" [disabled]="cartItems.length === 0 || checkingOut">
+      {{ checkingOut ? 'Placing order...' : 'Checkout' }}
+    </button>
+  </div>
+</div>
+</div>

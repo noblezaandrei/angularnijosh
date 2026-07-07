@@ -1,0 +1,73 @@
+.page-head {
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  text-align: center;
+}
+
+.page-head .display {
+  font-size: clamp(1.75rem, 5vw, var(--text-3xl));
+  margin: 0;
+}
+
+.product-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  padding: 0 var(--space-4) var(--space-8);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-card {
+  padding: var(--space-3);
+}
+
+.product-card h3 {
+  margin: 0 0 4px;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.thumb {
+  aspect-ratio: 1;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt) center / cover no-repeat;
+}
+
+.desc {
+  display: none; /* Lazada cards don't show descriptions, just name + price */
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+}
+
+.price.mono {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.product-card .btn-primary {
+  padding: 6px 16px;
+  font-size: var(--text-xs);
+}
+
+.message-seller-btn {
+  width: 100%;
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  padding: 6px;
+}
+
+.product-skeleton { aspect-ratio: 3 / 4; }
+.error-state, .empty-state { text-align: center; color: var(--color-ink-soft); padding: var(--space-8) 0; }

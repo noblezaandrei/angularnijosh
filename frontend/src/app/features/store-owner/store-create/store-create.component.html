@@ -1,0 +1,25 @@
+<section class="store-create card fade-in">
+  <h2>{{ existingStore ? 'Edit store details' : 'Set up your store' }}</h2>
+  <p>Pin your store's exact location so customers nearby can find you.</p>
+
+  <form (ngSubmit)="onSubmit()" #storeForm="ngForm">
+    <label class="field-label">Store name</label>
+    <input class="input" type="text" name="name" [(ngModel)]="name" placeholder="e.g. Kapí Coffee House" required />
+
+    <label class="field-label">Description</label>
+    <input class="input" type="text" name="description" [(ngModel)]="description" placeholder="What do you sell?" />
+
+    <label class="field-label">Address</label>
+    <input class="input" type="text" name="address" [(ngModel)]="address" placeholder="Street, Barangay, Municipality" />
+
+    <label class="field-label">Pin location on map</label>
+    <div id="store-map" class="store-map"></div>
+    <p class="map-hint">Click anywhere on the map, or drag the pin, to set your store's location.</p>
+
+    <p class="form-error" *ngIf="error">{{ error }}</p>
+
+    <button class="btn btn-primary" type="submit" [disabled]="saving">
+      {{ saving ? 'Saving...' : (existingStore ? 'Save changes' : 'Create store') }}
+    </button>
+  </form>
+</section>

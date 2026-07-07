@@ -1,0 +1,32 @@
+<section class="account-management card fade-in">
+  <div class="header-row">
+    <div>
+      <h2>Account management</h2>
+      <p>Deactivate accounts that violate store or customer policies.</p>
+    </div>
+    <div class="filter-tabs">
+      <button [class.active]="roleFilter === 'all'" (click)="setRoleFilter('all')">All</button>
+      <button [class.active]="roleFilter === 'store-owner'" (click)="setRoleFilter('store-owner')">Store owners</button>
+      <button [class.active]="roleFilter === 'customer'" (click)="setRoleFilter('customer')">Customers</button>
+    </div>
+  </div>
+
+  <div class="skeleton" style="height: 200px;" *ngIf="loading"></div>
+
+  <div class="user-list" *ngIf="!loading">
+    <div class="user-row" *ngFor="let u of visibleUsers">
+      <div class="user-info">
+        <strong>{{ u.name }}</strong>
+        <span class="user-email">{{ u.email }}</span>
+      </div>
+      <span class="badge">{{ u.role }}</span>
+      <span class="badge" [class.badge-success]="u.active !== false" [class.badge-danger]="u.active === false">
+        {{ u.active === false ? 'deactivated' : 'active' }}
+      </span>
+      <button class="btn btn-ghost" (click)="toggleActive(u)">
+        {{ u.active === false ? 'Reactivate' : 'Deactivate' }}
+      </button>
+    </div>
+    <p class="empty-state" *ngIf="visibleUsers.length === 0">No accounts to show here.</p>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+<div class="home-page">
+  <section class="hero fade-in">
+    <div class="blob" style="width: 300px; height: 300px; background: var(--color-coral); top: 10%; left: 5%;"></div>
+    <div class="blob" style="width: 350px; height: 350px; background: var(--color-purple); top: 20%; right: 8%; animation-delay: -4s;"></div>
+    <div class="blob" style="width: 250px; height: 250px; background: var(--color-teal); bottom: 5%; left: 30%; animation-delay: -8s;"></div>
+
+    <div class="hero-content">
+      <h1 class="brand-name gradient-text">Andweyy</h1>
+      <p class="tagline">Shop from local sellers near you</p>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search for products, stores, or categories..." />
+        <button class="search-btn">Search</button>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" routerLink="/products">Start Shopping</button>
+        <button class="btn btn-secondary" routerLink="/register">Become a Seller</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="weave-divider"></div>
+
+  <section class="highlights" appScrollReveal>
+    <div class="highlight-card card">
+      <span class="icon">🛍️</span>
+      <h3>Wide Selection</h3>
+      <p>Browse products from many independent stores in one place.</p>
+    </div>
+    <div class="highlight-card card">
+      <span class="icon">📍</span>
+      <h3>Local Sellers</h3>
+      <p>Find stores near you, pinned right on the map.</p>
+    </div>
+    <div class="highlight-card card">
+      <span class="icon">💬</span>
+      <h3>Direct Messaging</h3>
+      <p>Chat with sellers directly about your orders.</p>
+    </div>
+  </section>
+
+  <section class="featured-teaser" appScrollReveal>
+    <h2 class="gradient-text">Popular right now</h2>
+    <p>Check out what other shoppers are buying.</p>
+    <button class="btn btn-primary" routerLink="/products">Browse All Products</button>
+  </section>
+
+  <div class="weave-divider"></div>
+
+  <section class="seller-cta" appScrollReveal>
+    <div class="seller-cta-content">
+      <h2>Have something to sell?</h2>
+      <p>Open your own store and reach more customers today.</p>
+      <button class="btn btn-secondary" routerLink="/register">Get Started</button>
+    </div>
+  </section>
+
+  <footer id="visit" appScrollReveal>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-mark gradient-text">Andweyy</p>
+        <p>Connecting local buyers and sellers, one store at a time.</p>
+      </div>
+      <div>
+        <h5>For Customers</h5>
+        <p><a routerLink="/products">Browse Products</a></p>
+        <p><a routerLink="/orders">My Orders</a></p>
+      </div>
+      <div>
+        <h5>For Sellers</h5>
+        <p><a routerLink="/register">Become a Seller</a></p>
+        <p><a routerLink="/store-owner">Seller Dashboard</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Andweyy — Philippines</div>
+  </footer>
+</div>

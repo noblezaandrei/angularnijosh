@@ -1,0 +1,22 @@
+<div class="admin-dashboard">
+  <header class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <nav class="tabs">
+      <button
+        [class.active]="activeTab === 'approvals'"
+        (click)="setTab('approvals')">
+        Store Approvals
+      </button>
+      <button
+        [class.active]="activeTab === 'accounts'"
+        (click)="setTab('accounts')">
+        Account Management
+      </button>
+    </nav>
+  </header>
+
+  <main class="admin-content">
+    <app-store-approvals *ngIf="activeTab === 'approvals'"></app-store-approvals>
+    <app-account-management *ngIf="activeTab === 'accounts'"></app-account-management>
+  </main>
+</div>

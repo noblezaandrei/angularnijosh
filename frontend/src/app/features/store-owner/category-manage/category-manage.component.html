@@ -1,0 +1,32 @@
+<section class="category-manage card fade-in">
+  <h2>Manage categories</h2>
+  <p>Organize your products so customers can browse by type.</p>
+
+  <div class="add-row">
+    <input class="input" type="text" [(ngModel)]="newCategoryName" placeholder="New category name" (keyup.enter)="addCategory()" />
+    <button class="btn btn-primary" (click)="addCategory()">Add</button>
+  </div>
+
+  <div class="skeleton" style="height: 40px; margin-top: var(--space-4);" *ngIf="loading"></div>
+
+  <ul class="category-list" *ngIf="!loading">
+    <li *ngFor="let cat of categories" class="category-item">
+      <ng-container *ngIf="editingId !== cat._id; else editMode">
+        <span>{{ cat.name }}</span>
+        <div class="row-actions">
+          <button class="btn btn-ghost" (click)="startEdit(cat)">Edit</button>
+          <button class="btn btn-ghost" (click)="deleteCategory(cat._id!)">Delete</button>
+        </div>
+      </ng-container>
+      <ng-template #editMode>
+        <input class="input" type="text" [(ngModel)]="editingName" (keyup.enter)="saveEdit(cat._id!)" />
+        <div class="row-actions">
+          <button class="btn btn-primary" (click)="saveEdit(cat._id!)">Save</button>
+          <button class="btn btn-ghost" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </ng-template>
+    </li>
+  </ul>
+
+  <p class="empty-state" *ngIf="!loading && categories.length === 0">No categories yet. Add your first one above.</p>
+</section>

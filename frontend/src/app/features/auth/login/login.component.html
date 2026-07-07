@@ -1,0 +1,22 @@
+<div class="auth-page">
+  <div class="auth-card card fade-in">
+    <h1>Welcome back</h1>
+    <p>Log in to continue to YourMarket.</p>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <label class="field-label" for="email">Email</label>
+      <input id="email" class="input" type="email" name="email" [(ngModel)]="email" placeholder="you@email.com" required />
+
+      <label class="field-label" for="password">Password</label>
+      <input id="password" class="input" type="password" name="password" [(ngModel)]="password" placeholder="••••••••" required />
+
+      <p class="form-error" *ngIf="error">{{ error }}</p>
+
+      <button class="btn btn-primary btn-block" type="submit" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Log in' }}
+      </button>
+    </form>
+
+    <p class="auth-switch">New to YourMarket? <a routerLink="/register">Create an account</a></p>
+  </div>
+</div>

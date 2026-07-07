@@ -1,0 +1,56 @@
+<section class="product-manage card fade-in">
+  <div class="header-row">
+    <div>
+      <h2>Products</h2>
+      <p>Add, edit, or remove what your store sells.</p>
+    </div>
+    <button class="btn btn-primary" (click)="openCreateForm()">Add product</button>
+  </div>
+
+  <div class="skeleton" style="height: 200px;" *ngIf="loading"></div>
+
+  <div class="product-list" *ngIf="!loading">
+    <div class="product-row" *ngFor="let p of products">
+      <div class="product-info">
+        <strong>{{ p.name }}</strong>
+        <span class="badge">{{ categoryName(p.categoryId) }}</span>
+      </div>
+      <span class="price mono">₱{{ p.price }}</span>
+      <span class="stock">{{ p.stock }} in stock</span>
+      <div class="row-actions">
+        <button class="btn btn-ghost" (click)="openEditForm(p)">Edit</button>
+        <button class="btn btn-ghost" (click)="deleteProduct(p)">Delete</button>
+      </div>
+    </div>
+    <p class="empty-state" *ngIf="products.length === 0">No products yet. Add your first one.</p>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showForm" (click)="closeForm()">
+    <div class="modal card" (click)="$event.stopPropagation()">
+      <h3>{{ editingProduct ? 'Edit product' : 'New product' }}</h3>
+
+      <label class="field-label">Name</label>
+      <input class="input" type="text" [(ngModel)]="form.name" placeholder="Product name" />
+
+      <label class="field-label">Description</label>
+      <input class="input" type="text" [(ngModel)]="form.description" placeholder="Short description" />
+
+      <label class="field-label">Category</label>
+      <select class="input" [(ngModel)]="form.categoryId">
+        <option [value]="undefined">Uncategorized</option>
+        <option *ngFor="let c of categories" [value]="c._id">{{ c.name }}</option>
+      </select>
+
+      <label class="field-label">Price (₱)</label>
+      <input class="input" type="number" [(ngModel)]="form.price" min="0" />
+
+      <label class="field-label">Stock</label>
+      <input class="input" type="number" [(ngModel)]="form.stock" min="0" />
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" (click)="closeForm()">Cancel</button>
+        <button class="btn btn-primary" (click)="saveProduct()">Save</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,108 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-9) var(--space-6) var(--space-8);
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hero-content { position: relative; z-index: 1; }
+
+.brand-name {
+  font-size: clamp(3rem, 9vw, var(--text-4xl));
+  margin-bottom: var(--space-3);
+}
+
+.tagline {
+  font-size: var(--text-lg);
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-6);
+}
+
+.search-bar {
+  display: flex;
+  gap: var(--space-2);
+  background: var(--color-surface-solid);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-6);
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: var(--text-sm);
+  outline: none;
+}
+.search-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.search-btn:hover { transform: scale(1.05); }
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+.highlight-card {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+}
+.highlight-card .icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: var(--space-3);
+}
+
+.featured-teaser, .seller-cta {
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-6);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+.footer-mark { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+.footer-inner h5 {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-3);
+}
+.footer-bottom {
+  text-align: center;
+  padding: var(--space-5);
+  font-size: var(--text-xs);
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 700px) {
+  .highlights { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; text-align: center; }
+}

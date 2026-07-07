@@ -1,0 +1,10 @@
+.store-create { padding: var(--space-6); }
+.store-map {
+  width: 100%;
+  height: 280px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  margin-top: var(--space-2);
+  z-index: 0;
+}
+.map-hint { font-size: var(--text-xs); color: var(--color-ink-soft); margin-top: var(--space-2); }

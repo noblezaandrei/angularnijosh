@@ -1,0 +1,14 @@
+.category-manage { padding: var(--space-6); }
+.add-row { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.category-list { list-style: none; padding: 0; margin: var(--space-5) 0 0; }
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-3);
+}
+.category-item input { max-width: 220px; }
+.row-actions { display: flex; gap: var(--space-2); flex-shrink: 0; }
+.empty-state { text-align: center; color: var(--color-ink-soft); padding: var(--space-6) 0; }

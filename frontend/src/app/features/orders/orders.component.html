@@ -1,0 +1,35 @@
+<div class="orders-page">
+  <ng-container *ngIf="loading">
+    <div class="skeleton" style="height: 100px; margin-bottom: var(--space-4);" *ngFor="let i of [1,2]"></div>
+  </ng-container>
+
+  <div class="order-card card" *ngFor="let o of orders">
+    <div class="order-head">
+      <span class="order-no mono">#{{ o._id?.slice(-6) }}</span>
+      <span class="status mono">{{ o.status }}</span>
+    </div>
+
+    <div class="order-stages" *ngIf="o.status !== 'Cancelled'">
+      <div class="stage" *ngFor="let s of stages" [class.done]="stageIndex(o.status) >= stageIndex(s)">
+        <span class="dot"></span>
+        <span class="label">{{ s }}</span>
+      </div>
+    </div>
+
+    <div class="order-items">
+      <div class="order-item" *ngFor="let item of o.items">
+        <span>{{ item.name }} × {{ item.qty }}</span>
+        <span class="mono">₱{{ item.price * item.qty }}</span>
+      </div>
+    </div>
+
+    <div class="order-footer">
+      <span class="total mono">Total: ₱{{ o.total }}</span>
+      <button class="btn btn-ghost" *ngIf="o.status === 'Order Placed'" (click)="cancelOrder(o)">Cancel order</button>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && orders.length === 0">
+    You have no orders yet.
+  </div>
+</div>

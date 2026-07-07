@@ -1,0 +1,33 @@
+<div class="owner-dashboard">
+  <header class="owner-header">
+    <h1>Store Owner Dashboard</h1>
+
+    <div class="skeleton" style="height: 60px;" *ngIf="looking"></div>
+
+    <div *ngIf="myStore && !looking" class="store-summary">
+      <strong>{{ myStore.name }}</strong>
+      <span class="badge" [class.badge-success]="myStore.status === 'approved'" [class.badge-warning]="myStore.status === 'pending'">{{ myStore.status }}</span>
+    </div>
+
+    <p *ngIf="lookupError && !looking" class="lookup-error">{{ lookupError }}</p>
+
+    <nav class="tabs" *ngIf="myStore">
+      <button [class.active]="activeTab === 'products'" (click)="setTab('products')">Products</button>
+      <button [class.active]="activeTab === 'categories'" (click)="setTab('categories')">Categories</button>
+      <button [class.active]="activeTab === 'messages'" (click)="setTab('messages')">Messages</button>
+      <button [class.active]="activeTab === 'create-store'" (click)="setTab('create-store')">Store Details</button>
+    </nav>
+  </header>
+
+  <main class="owner-content">
+    <app-store-create
+      *ngIf="activeTab === 'create-store' || !myStore"
+      [ownerEmail]="currentUserEmail"
+      [existingStore]="myStore"
+      (saved)="onStoreSaved($event)">
+    </app-store-create>
+    <app-category-manage *ngIf="activeTab === 'categories' && myStore" [storeId]="myStore._id"></app-category-manage>
+    <app-product-manage *ngIf="activeTab === 'products' && myStore" [storeId]="myStore._id"></app-product-manage>
+    <app-store-messages *ngIf="activeTab === 'messages' && myStore" [storeId]="myStore._id"></app-store-messages>
+  </main>
+</div>

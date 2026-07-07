@@ -1,0 +1,13 @@
+.orders-page { max-width: 720px; margin: 0 auto; padding: var(--space-6) var(--space-4); }
+.order-card { padding: var(--space-5); margin-bottom: var(--space-4); }
+.order-head { display: flex; justify-content: space-between; margin-bottom: var(--space-4); }
+.order-stages { display: flex; gap: var(--space-3); margin-bottom: var(--space-4); }
+.stage { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; opacity: 0.4; }
+.stage.done { opacity: 1; }
+.stage .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+.stage .label { font-size: var(--text-xs); color: var(--color-ink-soft); text-align: center; }
+.order-items { border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
+.order-item { display: flex; justify-content: space-between; font-size: var(--text-sm); padding: 4px 0; }
+.order-footer { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-3); border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
+.total { font-weight: 600; }
+.empty-state { text-align: center; color: var(--color-ink-soft); padding: var(--space-8) 0; }

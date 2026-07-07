@@ -1,0 +1,35 @@
+<div class="products-page">
+  <header class="page-head">
+    <h1 class="display">Items</h1>
+  </header>
+
+  <div class="product-grid" *ngIf="loading">
+    <div class="skeleton product-skeleton" *ngFor="let i of [1,2,3,4,5,6]"></div>
+  </div>
+
+  <p class="error-state" *ngIf="!loading && error">
+    Couldn't load products right now. Try refreshing the page.
+  </p>
+
+  <div class="product-grid" *ngIf="!loading && !error">
+    <article class="product-card" *ngFor="let p of products">
+      <div class="thumb" [style.backgroundImage]="p.imageUrl ? 'url(' + p.imageUrl + ')' : null"></div>
+      <h3>{{ p.name }}</h3>
+      <p class="desc">{{ p.description }}</p>
+      <div class="row">
+        <span class="price mono">₱{{ p.price }}</span>
+        <button
+        class="btn btn-primary"
+        [class.success-flash]="recentlyAddedId === p.id"
+        (click)="addToCart(p, $event)">
+        {{ recentlyAddedId === p.id ? 'Added!' : 'Add' }}
+     </button>
+      </div>
+      <button class="btn btn-ghost message-seller-btn" (click)="messageSeller(p)" *ngIf="p.storeId">
+        Message Seller
+      </button>
+    </article>
+
+    <p class="empty-state" *ngIf="products.length === 0">No products available yet.</p>
+  </div>
+</div>

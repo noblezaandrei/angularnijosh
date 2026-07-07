@@ -1,0 +1,30 @@
+<div class="auth-page">
+  <div class="auth-card card fade-in">
+    <h1>Create your account</h1>
+    <p>Join YourMarket as a shopper or open your own store.</p>
+
+    <div class="role-switch">
+      <button type="button" class="role-option" [class.active]="role === 'customer'" (click)="role = 'customer'">Shop as Customer</button>
+      <button type="button" class="role-option" [class.active]="role === 'store-owner'" (click)="role = 'store-owner'">Sell as Store Owner</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+      <label class="field-label" for="name">Full name</label>
+      <input id="name" class="input" type="text" name="name" [(ngModel)]="name" placeholder="Juan Dela Cruz" required />
+
+      <label class="field-label" for="email">Email</label>
+      <input id="email" class="input" type="email" name="email" [(ngModel)]="email" placeholder="you@email.com" required />
+
+      <label class="field-label" for="password">Password</label>
+      <input id="password" class="input" type="password" name="password" [(ngModel)]="password" placeholder="At least 8 characters" required minlength="8" />
+
+      <p class="form-error" *ngIf="error">{{ error }}</p>
+
+      <button class="btn btn-primary btn-block" type="submit" [disabled]="loading">
+        {{ loading ? 'Creating account...' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a routerLink="/login">Log in</a></p>
+  </div>
+</div>
